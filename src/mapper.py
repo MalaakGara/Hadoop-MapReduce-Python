@@ -1,6 +1,4 @@
 import sys
-
-from narwhals import Date
 for line in sys.stdin:
     fields=line.rstrip("\n").split("\t")
     if len(fields) !=6 :
