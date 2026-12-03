@@ -1,0 +1,33 @@
+(Start Docker and Start the nodes)
+------------------
+docker exec -it hadoop-master bash
+------------------
+./start-hadoop.sh
+------------------
+
+hadoop fs -ls 
+------------------
+
+hadoop fs -rm -r  output_sales_by_store
+------------------
+
+STREAMING_JAR="/usr/local/hadoop/share/hadoop/tools/lib/hadoop-streaming-2.7.2.jar"
+------------------
+
+hadoop jar "$STREAMING_JAR" \
+-files /root/mapper.py,/root/reducer.py \
+-mapper "python3 mapper.py" \
+-reducer "python3 reducer.py" \
+-input input/purchases.txt \
+-output output_sales_by_store \
+-numReduceTasks 1
+------------------
+
+hadoop fs -cat output_sales_by_store/part-00000
+------------------
+
+exit
+------------------
+
+http://localhost:8088 
+http://localhost:50070
